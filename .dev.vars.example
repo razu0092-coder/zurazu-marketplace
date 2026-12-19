@@ -1,0 +1,4 @@
+# copy to .dev.vars for local testing with: npm run dev
+APPS_SCRIPT_URL=https://script.google.com/macros/s/XXXX/exec
+APPS_SCRIPT_SECRET=paste-secret-from-apps-script-log
+SESSION_SECRET=any-long-random-string
