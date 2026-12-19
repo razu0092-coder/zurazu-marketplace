@@ -43,7 +43,8 @@ function doPost(e) {
 function out_(o) { return ContentService.createTextOutput(JSON.stringify(o)).setMimeType(ContentService.MimeType.JSON); }
 
 /* ------------------------------ sheet helpers ------------------------------ */
-function ss_() { return SpreadsheetApp.getActiveSpreadsheet(); }
+/** Uses the Sheet this script is attached to. Optional: set script property SHEET_ID to use another Sheet (needed if the script is standalone). */
+function ss_() { const id = prop_('SHEET_ID'); return id ? SpreadsheetApp.openById(id) : SpreadsheetApp.getActiveSpreadsheet(); }
 function sheet_(n) { const s = ss_().getSheetByName(n); if (!s) throw new Error('Sheet "' + n + '" is missing. Run setup() first.'); return s; }
 function hdr_(s) { return s.getRange(1, 1, 1, s.getLastColumn()).getValues()[0]; }
 function rows_(n) {

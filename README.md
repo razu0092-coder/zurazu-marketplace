@@ -1,5 +1,7 @@
 # ZURAZU Marketplace
 
+> **Deploying? Read `DEPLOY_GUIDE.md` first** (folder structure, GitHub upload, Cloudflare settings, troubleshooting).
+
 A 20-page, mobile-first marketplace (Daraz-style) for up to **15 vendors**.
 HTML + CSS + JavaScript + Tailwind, hosted on **Cloudflare Pages**.
 **Google Sheets is the database. Google Drive stores product images.**
@@ -19,7 +21,7 @@ Browser ──> Cloudflare Pages (public/)
 | `public/` | The website (20 HTML pages, `assets/`, `_headers`). This is the folder Cloudflare publishes. |
 | `functions/api/[[path]].js` | Secure API gateway (Cloudflare Pages Function). |
 | `apps-script/Code.gs` | Backend. Paste it into your Google Sheet's Apps Script editor. |
-| `build.py`, `tailwind.config.js` | Optional: regenerate pages / CSS (`npm install && npm run build`). |
+| `build.py`, `tailwind.config.js`, `scripts/` | Optional: regenerate pages / CSS (`npm install && npm run build`), and `npm run verify` to check the folder structure. |
 
 ---
 ## Step 1 - Google Sheet backend (10 minutes)
@@ -37,7 +39,7 @@ Browser ──> Cloudflare Pages (public/)
 ## Step 2 - Cloudflare Pages
 1. Put this folder in a GitHub repo (or use `npx wrangler pages deploy public`).
 2. Cloudflare dashboard > **Workers & Pages > Create > Pages > Connect to Git**.
-   - Framework preset: **None** - Build command: *(leave empty)* - Build output directory: **`public`**
+   - Framework preset: **None** - Build command: *(leave empty; `npm run build:css` also works)* - Build output directory: **`public`**
 3. **Settings > Environment variables** (Production), add:
    | Name | Value |
    |---|---|
