@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "private": true,
   "scripts": {
-    "build:css": "tailwindcss -c tailwind.config.js -i public/assets/css/src.css -o public/assets/css/tailwind.css --minify",
+    "build:css": "tailwindcss -c tailwind.config.js -i public/assets/css/src/src.css -o public/assets/css/tailwind.css --minify",
     "build": "python3 build.py && npm run build:css",
     "dev": "wrangler pages dev public --compatibility-date=2024-11-01"
   },
